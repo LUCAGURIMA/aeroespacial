@@ -1,0 +1,10 @@
+# Dependências para o Servidor Modbus TCP
+# ========================================
+
+# Biblioteca principal para comunicação Modbus
+# Suporta protocolos TCP, RTU, ASCII e UDP
+pymodbus==3.6.9
+
+# Biblioteca assíncrona (já incluída no Python 3.7+)
+# Mantida para compatibilidade
+asyncio>=3.4.3

@@ -1,0 +1,29 @@
+--- CASE AERONAUTICA
+
+-> Fluxo lógico:
+
+(0.1) - PC envia bit que permite o robô movimentar: COIL 01
+
+(0.2) - O robô fará uma trajetória até chegar na posição alcançada, e enviará um bit quando alcançar a mesma: COIL 02
+
+(0.3) - Ao chegar na posição alcançada, ligar as luzes por um bit modbus: COIL 03
+
+(0.4) - Mostrar na tela o vídeo da inspeção (irrelevante ao nosso caso no momento)
+
+(0.5) - o robô desligará todas as coils e o processo deverá poder ser repetido várias vezes quando solicitado.
+
+
+--- LISTA DE COILS E VARIÁVEIS
+
+-> Servidor Modbus: (IP 192.168.1.1)
+COIL 01: RB_Start (Write)
+COIL 02: RB_Pos alcançada (read)
+COIL 03: RB_Luzes (Write) // COIL 02 valor = COIL 03 valor
+
+-> Robô Omron: (IP: 192.168.1.19)
+Pos_Alcançada = Coil 02 valor
+Finalizar = (COIL 1,2,3 = FALSE)
+
+-> Cliente Web
+Nó de vídeo 
+Processo_Start: COIL 01 = TRUE
